@@ -1,0 +1,11 @@
+# Binaries
+C20
+*.exe
+*.out
+
+# Test cache
+*.test
+
+# IDE
+.vscode/
+.idea/
