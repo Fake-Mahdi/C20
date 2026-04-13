@@ -12,7 +12,9 @@ func Compute(a float64, op string, b float64) (float64, error) {
 	case "*":
 		return a * b, nil
 	case "/":
-		// BUG: missing division-by-zero guard
+		if b == 0 {
+			return 0, fmt.Errorf("division by zero is undefined")
+		}
 		return a / b, nil
 	default:
 		return 0, fmt.Errorf("unknown operator: %q", op)
